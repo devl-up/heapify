@@ -10,7 +10,7 @@ const Pagination = () => {
       <div>Total: {context.getRowCount()}</div>
       <div className="flex items-center gap-2">
         <div>
-          Page: {context.state.pagination.pageIndex + 1} of {context.getPageCount()}
+          Page: {context.state.pagination.pageIndex + 1} of {Math.max(1, context.getPageCount())}
         </div>
         <Button
           intent="icon"
