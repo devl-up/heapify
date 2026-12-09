@@ -6,7 +6,7 @@ import { authApi } from "@/api/auth/api";
 import { meOptions } from "@/api/auth/queries";
 import { Alert } from "@/components/ui/alert";
 import { NavLink } from "@/components/ui/nav-link";
-import { useAppForm } from "@/hooks/use-app-form";
+import { useAppForm } from "@/hooks/form";
 
 const schema = z.object({
   email: z.email({ message: "Invalid email address" }),

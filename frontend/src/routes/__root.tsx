@@ -4,6 +4,7 @@ import { type QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import { tableDevtoolsPlugin } from "@tanstack/react-table-devtools";
 
 export interface MyRouterContext {
   readonly queryClient: QueryClient;
@@ -19,7 +20,7 @@ function RootComponent() {
       <Outlet />
       <TanStackRouterDevtools />
       <ReactQueryDevtools initialIsOpen={false} />
-      <TanStackDevtools plugins={[formDevtoolsPlugin()]} />
+      <TanStackDevtools plugins={[formDevtoolsPlugin(), tableDevtoolsPlugin()]} />
     </>
   );
 }

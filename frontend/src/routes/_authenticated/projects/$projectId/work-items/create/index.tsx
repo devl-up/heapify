@@ -7,7 +7,7 @@ import { workItemApi } from "@/api/work-items/api";
 import { workItemsKey } from "@/api/work-items/queries";
 import { Alert } from "@/components/ui/alert";
 import { NavLink } from "@/components/ui/nav-link";
-import { useAppForm } from "@/hooks/use-app-form";
+import { useAppForm } from "@/hooks/form";
 
 import type { CreateWorkItemRequest } from "@/api/work-items/types";
 
