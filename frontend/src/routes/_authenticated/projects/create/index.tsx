@@ -7,7 +7,7 @@ import { projectApi } from "@/api/projects/api";
 import { getProjectsKey } from "@/api/projects/queries";
 import { Alert } from "@/components/ui/alert";
 import { NavLink } from "@/components/ui/nav-link";
-import { useAppForm } from "@/hooks/use-app-form";
+import { useAppForm } from "@/hooks/form";
 
 import type { CreateProjectRequest } from "@/api/projects/types";
 
