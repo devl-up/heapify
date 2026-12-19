@@ -43,7 +43,8 @@ function RouteComponent() {
       onDynamic: schema,
     },
     onSubmit: async ({ value }) => {
-      await loginMutation.mutateAsync(value);
+      // The failure is shown through loginMutation.isError; awaiting keeps the form submitting until it settles.
+      await loginMutation.mutateAsync(value).catch(() => undefined);
     },
   });
 

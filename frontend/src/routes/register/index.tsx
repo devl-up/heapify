@@ -42,7 +42,8 @@ function RouteComponent() {
       onDynamic: schema,
     },
     onSubmit: async ({ value }) => {
-      await registerMutation.mutateAsync(value);
+      // The failure is shown through registerMutation.isError; awaiting keeps the form submitting until it settles.
+      await registerMutation.mutateAsync(value).catch(() => undefined);
     },
   });
 

@@ -51,10 +51,7 @@ function AuthenticatedComponent() {
           {projectMatch && <ProjectBreadcrumb />}
         </div>
 
-        <Button
-          disabled={logoutMutation.isPending}
-          onClick={async () => await logoutMutation.mutateAsync()}
-        >
+        <Button disabled={logoutMutation.isPending} onClick={() => logoutMutation.mutate()}>
           {logoutMutation.isPending ? "Logging out..." : "Logout"}
         </Button>
       </div>
