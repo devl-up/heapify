@@ -1,0 +1,3 @@
+# Store and check out text files with LF on every OS, so oxfmt and CI agree
+# regardless of a developer's core.autocrlf setting. Binary files are detected automatically.
+* text=auto eol=lf
