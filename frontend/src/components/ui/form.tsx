@@ -29,6 +29,37 @@ const TextField = ({ label, type }: TextFieldProps) => {
   );
 };
 
+type TextAreaFieldProps = {
+  readonly label: string;
+  readonly rows?: number;
+};
+
+const TextAreaField = ({ label, rows = 6 }: TextAreaFieldProps) => {
+  const field = useFieldContext<string>();
+
+  return (
+    <Field
+      className="flex flex-col gap-1"
+      name={field.name}
+      invalid={!field.state.meta.isValid}
+      touched={field.state.meta.isTouched}
+      dirty={field.state.meta.isDirty}
+    >
+      <FieldLabel>{label}</FieldLabel>
+      <FieldControl
+        render={<textarea rows={rows} />}
+        value={field.state.value}
+        onValueChange={field.handleChange}
+      />
+      {field.state.meta.errors.length > 0 && (
+        <FieldError match={field.state.meta.errors.length > 0}>
+          {field.state.meta.errors[0]?.message}
+        </FieldError>
+      )}
+    </Field>
+  );
+};
+
 type SubmitButtonProps = {
   readonly label: string;
 };
@@ -47,4 +78,4 @@ const SubmitButton = ({ label }: SubmitButtonProps) => {
   );
 };
 
-export { SubmitButton, TextField };
+export { SubmitButton, TextAreaField, TextField };

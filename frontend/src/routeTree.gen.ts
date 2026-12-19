@@ -17,6 +17,7 @@ import { Route as AuthenticatedProjectsIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedProjectsProjectIdRouteRouteImport } from './routes/_authenticated/projects/$projectId/route'
 import { Route as AuthenticatedProjectsProjectIdIndexRouteImport } from './routes/_authenticated/projects/$projectId/index'
 import { Route as AuthenticatedProjectsCreateIndexRouteImport } from './routes/_authenticated/projects/create/index'
+import { Route as AuthenticatedProjectsProjectIdWorkItemsCreateIndexRouteImport } from './routes/_authenticated/projects/$projectId/work-items/create/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -61,6 +62,12 @@ const AuthenticatedProjectsCreateIndexRoute =
     path: '/projects/create/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedProjectsProjectIdWorkItemsCreateIndexRoute =
+  AuthenticatedProjectsProjectIdWorkItemsCreateIndexRouteImport.update({
+    id: '/work-items/create/',
+    path: '/work-items/create/',
+    getParentRoute: () => AuthenticatedProjectsProjectIdRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/projects/': typeof AuthenticatedProjectsIndexRoute
   '/projects/$projectId/': typeof AuthenticatedProjectsProjectIdIndexRoute
   '/projects/create/': typeof AuthenticatedProjectsCreateIndexRoute
+  '/projects/$projectId/work-items/create/': typeof AuthenticatedProjectsProjectIdWorkItemsCreateIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +86,7 @@ export interface FileRoutesByTo {
   '/projects': typeof AuthenticatedProjectsIndexRoute
   '/projects/$projectId': typeof AuthenticatedProjectsProjectIdIndexRoute
   '/projects/create': typeof AuthenticatedProjectsCreateIndexRoute
+  '/projects/$projectId/work-items/create': typeof AuthenticatedProjectsProjectIdWorkItemsCreateIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +98,7 @@ export interface FileRoutesById {
   '/_authenticated/projects/': typeof AuthenticatedProjectsIndexRoute
   '/_authenticated/projects/$projectId/': typeof AuthenticatedProjectsProjectIdIndexRoute
   '/_authenticated/projects/create/': typeof AuthenticatedProjectsCreateIndexRoute
+  '/_authenticated/projects/$projectId/work-items/create/': typeof AuthenticatedProjectsProjectIdWorkItemsCreateIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/projects/'
     | '/projects/$projectId/'
     | '/projects/create/'
+    | '/projects/$projectId/work-items/create/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/projects/$projectId'
     | '/projects/create'
+    | '/projects/$projectId/work-items/create'
   id:
     | '__root__'
     | '/'
@@ -118,6 +130,7 @@ export interface FileRouteTypes {
     | '/_authenticated/projects/'
     | '/_authenticated/projects/$projectId/'
     | '/_authenticated/projects/create/'
+    | '/_authenticated/projects/$projectId/work-items/create/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -185,17 +198,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProjectsCreateIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/projects/$projectId/work-items/create/': {
+      id: '/_authenticated/projects/$projectId/work-items/create/'
+      path: '/work-items/create'
+      fullPath: '/projects/$projectId/work-items/create/'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdWorkItemsCreateIndexRouteImport
+      parentRoute: typeof AuthenticatedProjectsProjectIdRouteRoute
+    }
   }
 }
 
 interface AuthenticatedProjectsProjectIdRouteRouteChildren {
   AuthenticatedProjectsProjectIdIndexRoute: typeof AuthenticatedProjectsProjectIdIndexRoute
+  AuthenticatedProjectsProjectIdWorkItemsCreateIndexRoute: typeof AuthenticatedProjectsProjectIdWorkItemsCreateIndexRoute
 }
 
 const AuthenticatedProjectsProjectIdRouteRouteChildren: AuthenticatedProjectsProjectIdRouteRouteChildren =
   {
     AuthenticatedProjectsProjectIdIndexRoute:
       AuthenticatedProjectsProjectIdIndexRoute,
+    AuthenticatedProjectsProjectIdWorkItemsCreateIndexRoute:
+      AuthenticatedProjectsProjectIdWorkItemsCreateIndexRoute,
   }
 
 const AuthenticatedProjectsProjectIdRouteRouteWithChildren =

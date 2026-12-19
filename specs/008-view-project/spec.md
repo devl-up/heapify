@@ -4,6 +4,7 @@
 - **Origin:** Retroactive. Documents behaviour built before SDD was adopted; gaps closed during the 2026-12-19 catch-up.
 - **Created:** 2026-12-19
 - **Last updated:** 2026-12-19
+- **Extended by:** [spec 009](../009-create-work-item/spec.md) FR-018: viewing a project also tells the user their own role in it.
 
 ## Summary
 

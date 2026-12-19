@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261219112749_Initial";
+    public override string LastMigrationId => "20261219130439_AddWorkItems";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -190,6 +190,41 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUsers");
             });
 
+        modelBuilder.Entity("Heapify.Domain.WorkItems.Entities.WorkItem", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<string>("Description")
+                    .HasMaxLength(10000)
+                    .HasColumnType("character varying(10000)")
+                    .HasColumnName("description");
+
+                b.Property<long>("Number")
+                    .HasColumnType("bigint")
+                    .HasColumnName("number");
+
+                b.Property<Guid>("ProjectId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("project_id");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)")
+                    .HasColumnName("title");
+
+                b.HasKey("Id")
+                    .HasName("pk_work_item");
+
+                b.HasIndex("ProjectId", "Number")
+                    .IsUnique()
+                    .HasDatabaseName("ix_work_item_project_id_number");
+
+                b.ToTable("work_item");
+            });
+
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
             {
                 var id = b.Property<int>("Id")
@@ -335,6 +370,16 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("fk_member_asp_net_users_user_id");
+            });
+
+        modelBuilder.Entity("Heapify.Domain.WorkItems.Entities.WorkItem", b =>
+            {
+                b.HasOne("Heapify.Domain.Projects.Entities.Project", null)
+                    .WithMany()
+                    .HasForeignKey("ProjectId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_work_item_project_project_id");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>

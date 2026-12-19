@@ -48,7 +48,8 @@ function RouteComponent() {
     },
     onSubmit: async ({ value }) => {
       const data = schema.parse(value);
-      await createMutation.mutateAsync(data);
+      // The failure is shown through createMutation.isError; awaiting keeps the form submitting until it settles.
+      await createMutation.mutateAsync(data).catch(() => undefined);
     },
   });
 

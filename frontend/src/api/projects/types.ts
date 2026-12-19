@@ -12,7 +12,10 @@ export interface GetProjectsResponse {
   readonly name: string;
 }
 
+export type ProjectRole = "Viewer" | "Member" | "Admin";
+
 export interface GetProjectResponse {
   readonly id: string;
   readonly name: string;
+  readonly role: ProjectRole;
 }

@@ -14,3 +14,4 @@ Features 001–008 are **retroactive**: they document behaviour that existed bef
 | 006 | [Create a project](006-create-project/spec.md) | Approved | Approved | Done | Pass | `POST /api/v1/projects` |
 | 007 | [List my projects](007-list-projects/spec.md) | Approved | Approved | Done | Pass | `GET /api/v1/projects` |
 | 008 | [View a project](008-view-project/spec.md) | Approved | Approved | Done | Pass | `GET /api/v1/projects/{id}` |
+| 009 | [Create a work item](009-create-work-item/spec.md) | Approved | Approved | Done | Pass | `POST /api/v1/projects/{projectId}/work-items` |
