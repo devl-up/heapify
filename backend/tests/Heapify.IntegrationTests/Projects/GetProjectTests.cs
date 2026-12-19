@@ -1,4 +1,6 @@
 ﻿using System.Net;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Heapify.Application.Projects.Queries;
 using Heapify.Domain.Projects.Enums;
 using Heapify.IntegrationTests.Common;
@@ -9,6 +11,12 @@ namespace Heapify.IntegrationTests.Projects;
 
 public sealed class GetProjectTests(IntegrationTestFixture fixture) : IntegrationTestBase(fixture)
 {
+    // The API writes enums as strings. Integer values are refused, so a numeric role fails the test.
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    {
+        Converters = { new JsonStringEnumConverter(allowIntegerValues: false) }
+    };
+
     [Theory]
     [InlineData(MemberRole.Viewer)]
     [InlineData(MemberRole.Member)]
@@ -22,7 +30,7 @@ public sealed class GetProjectTests(IntegrationTestFixture fixture) : Integratio
         var project = await SeedProjectAsync("Project 1", role);
 
         // Act
-        var response = await client.GetFromJsonAsync<GetProject.Response>($"/api/v1/projects/{project.Id}");
+        var response = await client.GetFromJsonAsync<GetProject.Response>($"/api/v1/projects/{project.Id}", JsonOptions);
 
         // Assert
         Assert.NotNull(response);
@@ -30,7 +38,8 @@ public sealed class GetProjectTests(IntegrationTestFixture fixture) : Integratio
         var expectedProject = new GetProject.Response
         {
             Id = project.Id,
-            Name = project.Name
+            Name = project.Name,
+            Role = role
         };
 
         Assert.Equivalent(expectedProject, response);

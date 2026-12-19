@@ -1,12 +1,15 @@
 using System.Net;
 using Heapify.Application.Projects.Commands;
 using Heapify.Domain.Projects.Entities;
+using Heapify.Domain.Projects.Enums;
 using Heapify.Domain.Users.Entities;
+using Heapify.Domain.WorkItems.Entities;
 using Heapify.IntegrationTests.Common;
 using Heapify.IntegrationTests.Common.DTO;
 using Heapify.IntegrationTests.Common.Extensions;
 using Heapify.IntegrationTests.Common.Fixtures;
 using Heapify.Presentation.Auth.Endpoints;
+using Heapify.Presentation.WorkItems.Endpoints;
 using Microsoft.EntityFrameworkCore;
 
 namespace Heapify.IntegrationTests.Auth;
@@ -32,6 +35,26 @@ public sealed class AntiforgeryProtectionTests(IntegrationTestFixture fixture) :
 
         await using var context = Database.CreateContext();
         Assert.False(await context.Set<Project>().AnyAsync());
+    }
+
+    [Fact]
+    public async Task Post_CreateWorkItem_ReturnsBadRequest_WhenAntiforgeryTokenMissing()
+    {
+        // Arrange
+        using var client = await CreateClient().AuthenticateAsync();
+        client.DefaultRequestHeaders.Remove(HeaderName);
+
+        var project = await SeedProjectAsync("Project 1", MemberRole.Member);
+        var body = new CreateWorkItemEndpoint.Body { Title = "Item" };
+
+        // Act
+        var response = await client.PostAsJsonAsync($"/api/v1/projects/{project.Id}/work-items", body);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+        await using var context = Database.CreateContext();
+        Assert.False(await context.Set<WorkItem>().AnyAsync());
     }
 
     [Fact]
