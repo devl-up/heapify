@@ -179,7 +179,7 @@ sequenceDiagram
     H->>DB: BEGIN
     H->>R: Reserve(projectId)
     R->>DB: UPDATE project SET next_number = next_number + 1 ... RETURNING next_number - 1
-    Note over DB: row lock held until COMMIT/ROLLBACK;<br/>a concurrent UPDATE waits, then sees the new value
+    Note over DB: row lock held until COMMIT/ROLLBACK.<br/>A concurrent UPDATE waits, then sees the new value
     R-->>H: number
     H->>DB: INSERT work_item (id, project_id, number, title, description)
     H->>DB: COMMIT
