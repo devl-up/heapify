@@ -36,7 +36,7 @@ No domain, EF or migration task: the design changes no entity or schema (§Domai
     - manual check AC-017: the limits in `src/lib/page.ts` match `PageConstants` (sizes 1–50, indexes 0–42,949,672);
     - the project list still opens on 5 entries per page and falls back to its defaults for `?index=abc&size=500` (spec 007 unchanged).
 
-- [ ] T003: Work item list on the project page
+- [x] T003: Work item list on the project page
   - Implements: FR-008 (page side), FR-011, FR-012, FR-013, FR-014, AC-013, AC-014, AC-015, AC-016, AC-019, AC-020 · Design: §Frontend (project page route), §Flows (opening the project page), §Decisions (paging state on the project page's address, empty state in the route, wrapping in a route-specific cell)
   - Depends on: T002
   - Scope:
