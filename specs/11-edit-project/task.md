@@ -21,7 +21,7 @@ There is no domain or migration task: the design changes neither the entity nor 
   - Done when:
     - `dotnet ef migrations has-pending-model-changes` (with the project options from CLAUDE.md) reports no changes, so no migration is needed;
     - the existing `CreateProjectTests` and the rest of the backend suite still pass.
-- [ ] T002: `UpdateProject` command and endpoint, with integration tests
+- [x] T002: `UpdateProject` command and endpoint, with integration tests
   - Implements: FR-001 to FR-009, FR-016, NFR-001, AC-001 to AC-013, AC-021, AC-022 · Design: §Application (`UpdateProject`), §API (`PUT /projects/{id}`), §Flows, §Decisions
   - Depends on: T001
   - Scope:
