@@ -2,6 +2,10 @@ export interface CreateProjectRequest {
   readonly name: string;
 }
 
+export interface UpdateProjectRequest {
+  readonly name: string;
+}
+
 export interface GetProjectsRequest {
   readonly index: number;
   readonly size: number;

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
 import { useMemo } from "react";
 import { z } from "zod";
 import { getWorkItemsOptions } from "@/api/work-items/queries";
@@ -70,9 +70,13 @@ function RouteComponent() {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Viewers have read-only access, so they are not offered the action. */}
+      {/* Viewers have read-only access, so they are not offered the actions. */}
       {projectQuery.data.role !== "Viewer" && (
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-2">
+          <ButtonLink to="/projects/$projectId/edit" params={{ projectId }}>
+            <Pencil />
+            Edit project
+          </ButtonLink>
           <ButtonLink to="/projects/$projectId/work-items/create" params={{ projectId }}>
             <Plus />
             Add work item

@@ -6,6 +6,7 @@ import type {
   GetProjectResponse,
   GetProjectsRequest,
   GetProjectsResponse,
+  UpdateProjectRequest,
 } from "./types";
 
 const url = "/api/v1/projects";
@@ -25,8 +26,13 @@ const create = async (request: CreateProjectRequest, signal?: AbortSignal) => {
   return await apiClient.post<void>(`${url}`, request, { signal });
 };
 
+const update = async (projectId: string, request: UpdateProjectRequest, signal?: AbortSignal) => {
+  return await apiClient.put<void>(`${url}/${projectId}`, request, { signal });
+};
+
 export const projectApi = {
   create,
   getAll,
   get,
+  update,
 };
