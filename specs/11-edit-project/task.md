@@ -32,7 +32,7 @@ There is no domain or migration task: the design changes neither the entity nor 
     - every `UpdateProjectTests` test listed in the design's test strategy: AC-001 to AC-012, AC-021 and AC-022;
     - `AntiforgeryProtectionTests.Put_UpdateProject_ReturnsBadRequest_WhenAntiforgeryTokenMissing` (AC-013);
     - the rest of the backend suite.
-- [ ] T003: Shared project name schema on the frontend
+- [x] T003: Shared project name schema on the frontend
   - Implements: FR-012 (one definition of the client-side name rule, mirroring `ProjectConstants`). A refactor with no change in behaviour (Article 1.2). · Design: §Frontend (shared name rule), §Decisions (shared name limit)
   - Depends on: none
   - Scope:
@@ -41,7 +41,7 @@ There is no domain or migration task: the design changes neither the entity nor 
   - Done when:
     - the frontend gates pass;
     - a manual re-check of the create-project form (spec 006 AC-008, AC-009) shows "Name is required" for an empty name and "Name must be at most 50 characters long" for 51 characters, and a valid name still creates the project.
-- [ ] T004: Frontend API, edit page and "Edit project" action
+- [x] T004: Frontend API, edit page and "Edit project" action
   - Implements: FR-010, FR-011, FR-012, FR-013, FR-014, FR-015, AC-014 to AC-020 · Design: §Frontend (API layer, project page, edit route)
   - Depends on: T002, T003
   - Scope:
