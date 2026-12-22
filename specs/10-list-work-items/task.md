@@ -1,6 +1,6 @@
 # Tasks 10: List a project's work items
 
-- **Status:** Approved
+- **Status:** Draft
 - **Based on:** design.md (Approved, 2026-12-22)
 - **Created:** 2026-12-22
 - **Last updated:** 2026-12-22
@@ -47,10 +47,10 @@ No domain, EF or migration task: the design changes no entity or schema (§Domai
     - manual checks AC-013, AC-014, AC-015, AC-016, AC-019 and AC-020 pass in the browser against the `app` launch config, following the steps in the design's test strategy.
 
 - [ ] T004: Refresh the list after adding a work item
-  - Implements: FR-016, AC-018 · Design: §Frontend (create form), §Flows (after adding a work item), §Decisions (invalidate on create)
+  - Implements: FR-016, AC-018 · Design: §Frontend (create form), §Flows (after adding a work item), §Decisions (refetch on create)
   - Depends on: T003
   - Scope:
-    - in `src/routes/_authenticated/projects/$projectId/work-items/create/index.tsx`, invalidate `getWorkItemsKey(projectId)` in `createMutation.onSuccess` before navigating to `/projects/$projectId` without search params.
+    - in `src/routes/_authenticated/projects/$projectId/work-items/create/index.tsx`, invalidate `getWorkItemsKey(projectId)` with `refetchType: "all"`, awaited, in `createMutation.onSuccess` before navigating to `/projects/$projectId` without search params.
   - Done when:
     - the frontend quality gates pass;
     - manual check AC-018 passes: from page 2 of the list, adding "New item" returns to page 1 with 10 entries and "New item" at the top, without reloading.

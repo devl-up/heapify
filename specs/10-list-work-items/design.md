@@ -1,6 +1,6 @@
 # Design 10: List a project's work items
 
-- **Status:** Approved
+- **Status:** Draft
 - **Based on:** [spec.md](spec.md) (Approved, 2026-12-22)
 - **Created:** 2026-12-22
 - **Last updated:** 2026-12-22
@@ -10,7 +10,7 @@
 Add a paginated, project-scoped read query alongside the existing `CreateWorkItem` command, and show its result in the body of the project page.
 
 - **Backend:** a `GetWorkItems` query in Application (`WorkItems/Queries`), modelled on `GetProjects` (same paging validation, same `PaginatedResponse<T>`), and a `GetWorkItemsEndpoint` at `GET /api/v1/projects/{projectId:guid}/work-items`. The endpoint authorizes with `ProjectPermission.Read`, like `GetProjectEndpoint`. No schema change: the existing unique index on `(project_id, number)` already serves "filter by project, order by number".
-- **Frontend:** `getAll` in `api/work-items/api.ts`, a new `api/work-items/queries.ts`, and response types. The project page (`projects/$projectId/index.tsx`) gets validated `index`/`size` search params (default size 10), prefetches the list in its loader, and renders it with `useAppTable` under the existing "Add work item" action, which stays hidden from Viewers. The create form invalidates the list before it navigates back, so the new item appears straight away.
+- **Frontend:** `getAll` in `api/work-items/api.ts`, a new `api/work-items/queries.ts`, and response types. The project page (`projects/$projectId/index.tsx`) gets validated `index`/`size` search params (default size 10), prefetches the list in its loader, and renders it with `useAppTable` under the existing "Add work item" action, which stays hidden from Viewers. The create form refetches the project's cached list pages before it navigates back, so the new item appears straight away.
 
 ## Requirement coverage
 
@@ -31,7 +31,7 @@ Add a paginated, project-scoped read query alongside the existing `CreateWorkIte
 | FR-013 | §Frontend (`createPageSchema(10)` search params, `onPaginationChange`) |
 | FR-014 | §Frontend (empty state when `totalCount === 0`) |
 | FR-015 | §Frontend (`lib/page.ts` limits unchanged, still mirror `PageConstants`) |
-| FR-016 | §Frontend (create form invalidates the list and navigates without search params), §Flows |
+| FR-016 | §Frontend (create form refetches the cached list pages and navigates without search params), §Flows, §Decisions |
 
 ## Domain and data
 
@@ -109,7 +109,7 @@ The endpoint declares `.Produces<PaginatedResponse<GetWorkItems.Response>>()`, `
 - Paging uses `onPaginationChange` from `lib/data-table.ts`, which updates the address (FR-013).
 - An unreachable project is still handled by the parent `$projectId/route.tsx`: its loader fails, so its `errorComponent` shows "Project not found or no access" with the "Back" link (FR-008, AC-019).
 
-**Create form (`.../work-items/create/index.tsx`):** in `createMutation.onSuccess`, before navigating, call `queryClient.invalidateQueries({ queryKey: getWorkItemsKey(projectId) })`. It then navigates, as today, to `/projects/$projectId` without search params, so the project page opens on the first page with size 10, where the new item is at the top (FR-016, AC-018).
+**Create form (`.../work-items/create/index.tsx`):** in `createMutation.onSuccess`, before navigating, call `queryClient.invalidateQueries({ queryKey: getWorkItemsKey(projectId), refetchType: "all" })` and await it, so every cached page of the project's list, active or not, is refetched before leaving the form. It then navigates, as today, to `/projects/$projectId` without search params, so the project page opens on the first page with size 10, where the new item is at the top (FR-016, AC-018).
 
 No new form and no Zod schema for user input: the only input is the paging in the address, covered by `createPageSchema`.
 
@@ -156,9 +156,10 @@ sequenceDiagram
 
     U->>F: Save "New item"
     F->>F: POST work item → 201
-    F->>Q: invalidate ["work-items", projectId]
+    F->>Q: invalidate ["work-items", projectId], refetchType "all"
+    Q->>Q: refetch every cached page (awaited)
     F->>P: navigate to /projects/{id} (no search params)
-    P->>Q: query page 0, size 10 (stale → refetch)
+    P->>Q: query page 0, size 10 (already fresh data)
     Q-->>P: list with "New item" at the top
 ```
 
@@ -169,7 +170,7 @@ sequenceDiagram
 - **No migration.** The existing `(ProjectId, Number)` unique index covers the filter and the order. *Alternative:* a dedicated descending index; rejected, because Postgres can scan a btree backwards.
 - **`createPageSchema(defaultSize)` in `lib/page.ts`.** The project list defaults to 5 and this list to 10 (spec Clarifications), so the default can no longer be a single constant. A factory keeps the limits in one place (FR-015, Article 11.5) and leaves the project list's behaviour unchanged. *Alternative:* copying the schema into the route; rejected, because it duplicates the limits.
 - **Paging state on the project page's address.** The list lives on the project page (spec Clarifications), so its `index`/`size` become search params of `/projects/$projectId`. The create form navigates there without search params, which gives the first page (FR-016).
-- **Invalidate on create instead of `refetchOnMount`.** Queries keep `refetchOnMount: false` like the rest of the app. The create mutation invalidates the project's work-item queries, the only place this list changes today.
+- **Refetch on create instead of `refetchOnMount`.** Queries keep `refetchOnMount: false` like the rest of the app. The create mutation invalidates the project's work-item queries with `refetchType: "all"` and awaits the refetch, the only place this list changes today. *Alternative:* invalidate only (the default `refetchType: "active"`) and let the project page's loader refetch; rejected (2026-12-22, during T004): when the router shows a cached page while its loader runs, React StrictMode's double mount in development removes the last observer, which cancels the loader's fetch and reverts the query to the old list (the query function consumes the abort signal). Production was not affected, but the list must be correct in both. The cost is one request per cached page of this project's list.
 - **Empty state in the route, not in `DataTable`.** Only this page shows a dedicated empty message (the project list keeps its empty table, spec 007), so the check lives in the route component instead of changing the shared `DataTable`.
 - **Wrapping in a route-specific cell, not in `TextCell`.** Changing the shared `TextCell` would also change the project list. The title cell adds `wrap-break-word` locally.
 - **New dependencies:** none (NuGet or npm).
