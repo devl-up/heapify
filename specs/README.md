@@ -1,8 +1,10 @@
 # Specs index
 
-All features and their SDD status. The rules are in [constitution.md](constitution.md); the workflow is described in `CLAUDE.md`. Add a row when `/sdd-specify` creates a feature, and update the statuses at each gate.
+All features and their SDD status. The rules are in [constitution.md](constitution.md); the workflow is described in `CLAUDE.md`. Add a row at the end when `/sdd-specify` creates a feature, and update the statuses at each gate.
 
-Features 001–008 are **retroactive**: they document behaviour that existed before SDD was adopted, one feature per existing endpoint. The gaps they found were closed during the 2026-12-19 catch-up. In their task lists, *pre-SDD* tasks mark the original work.
+The number is the feature's issue/ticket number. Each feature is built in its own worktree, so this index shows a feature only once its branch is merged; `git worktree list` shows the ones in progress. Git merges this file with `merge=union` (see `.gitattributes`), so rows added in parallel are both kept.
+
+Features 001–009 were numbered in sequence, before ticket numbers were used. Features 001–008 are **retroactive**: they document behaviour that existed before SDD was adopted, one feature per existing endpoint. The gaps they found were closed during the 2026-12-19 catch-up. In their task lists, *pre-SDD* tasks mark the original work.
 
 | # | Feature | Spec | Design | Tasks | Validation | Endpoint |
 | --- | --- | --- | --- | --- | --- | --- |

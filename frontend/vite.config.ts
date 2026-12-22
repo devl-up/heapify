@@ -8,9 +8,12 @@ import { defineConfig } from "vite";
 // https://vite.dev/config/
 export default defineConfig({
   server: {
+    port: Number(process.env.PORT ?? 5173),
+    // Another port would mean another checkout already runs here, so fail instead of moving on.
+    strictPort: true,
     proxy: {
       "/api": {
-        target: "https://localhost:7156",
+        target: `https://localhost:${process.env.BACKEND_PORT ?? 7156}`,
         changeOrigin: true,
         secure: false,
       },

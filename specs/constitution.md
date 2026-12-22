@@ -1,6 +1,6 @@
 # Heapify Constitution
 
-**Version** 1.0.0 · **Ratified** 2026-12-19 · **Last amended** 2026-12-19
+**Version** 1.1.0 · **Ratified** 2026-12-19 · **Last amended** 2026-12-22
 
 These are the non-negotiable rules for building Heapify with spec-driven development (SDD). Every workflow step (specify, clarify, plan, task, implement, validate) must comply with them. When a request, spec, design or task conflicts with this constitution, the constitution wins: stop and raise the conflict with the user. Do not work around it.
 
@@ -29,6 +29,7 @@ These are the non-negotiable rules for building Heapify with spec-driven develop
 3. Every FR and NFR is addressed by the design, and every design element names the requirements it serves.
 4. Every AC is covered by at least one task, and every task names the ACs and design sections it implements.
 5. Every AC has validation evidence: a named, passing test or a recorded manual check (Article 7).
+6. A feature's number is the number of its issue or ticket in the team's tracker. The user supplies it; Claude MUST NOT choose, guess or derive one. It is written exactly as in the tracker, without zero-padding, and a ticket has at most one spec. Specs `001` to `009` predate this rule and keep their numbers; their leading zeros keep them distinct from tickets 1 to 9.
 
 ### Article 4: No unresolved ambiguity
 
@@ -46,6 +47,7 @@ These are the non-negotiable rules for building Heapify with spec-driven develop
    - `validation.md`: Pass or Fail
 3. Only the user approves. Claude MUST NOT set a status to Approved without the user's explicit approval in chat.
 4. A change of substance to an Approved artifact (anything beyond typos and wording) returns it to Draft. Downstream artifacts MUST be checked for impact and re-approved before work continues.
+5. Every feature is worked on in its own git worktree, on its own branch, from specify through validate. A worktree holds one feature only. Feature artifacts and code MUST NOT be written in the main checkout or in another feature's worktree.
 
 ### Article 6: Implementation discipline
 
@@ -108,3 +110,4 @@ These are the non-negotiable rules for building Heapify with spec-driven develop
 | Version | Date       | Change               |
 | ------- | ---------- | -------------------- |
 | 1.0.0   | 2026-12-19 | Initial ratification |
+| 1.1.0   | 2026-12-22 | Added 3.6 (features are numbered by ticket) and 5.5 (one worktree per feature) |
