@@ -8,15 +8,12 @@ import { getProjectsKey } from "@/api/projects/queries";
 import { Alert } from "@/components/ui/alert";
 import { NavLink } from "@/components/ui/nav-link";
 import { useAppForm } from "@/hooks/form";
+import { projectNameSchema } from "@/lib/project";
 
 import type { CreateProjectRequest } from "@/api/projects/types";
 
 const schema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, { message: "Name is required" })
-    .max(50, { message: "Name must be at most 50 characters long" }),
+  name: projectNameSchema,
 });
 
 export const Route = createFileRoute("/_authenticated/projects/create/")({
