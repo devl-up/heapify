@@ -1,6 +1,6 @@
 # Tasks 10: List a project's work items
 
-- **Status:** Draft
+- **Status:** Approved
 - **Based on:** design.md (Approved, 2026-12-22)
 - **Created:** 2026-12-22
 - **Last updated:** 2026-12-22
