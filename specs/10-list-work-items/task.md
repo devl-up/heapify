@@ -23,7 +23,7 @@ No domain, EF or migration task: the design changes no entity or schema (§Domai
     - `Get_WorkItems_ReturnsOk_WhenViewer`, `Get_WorkItems_ReturnsOk_WhenUserHasAnyRole`, `Get_WorkItems_ReturnsOnlyProjectWorkItems_WhenOtherProjectsHaveWorkItems`, `Get_WorkItems_ReturnsNewestFirst_WhenPaging`, `Get_WorkItems_ReturnsEmptyPage_WhenIndexBeyondLastPage`, `Get_WorkItems_ReturnsEmptyList_WhenProjectHasNoWorkItems`, `Get_WorkItems_ReturnsBadRequest_WhenPagingOutOfRange`, `Get_WorkItems_ReturnsBadRequest_WhenPagingMissing`, `Get_WorkItems_ReturnsForbidden_WhenNotMember`, `Get_WorkItems_ReturnsForbidden_WhenProjectDoesNotExist`, `Get_WorkItems_ReturnsNotFound_WhenProjectIdMalformed` and `Get_WorkItems_ReturnsUnauthorized_WhenNotAuthenticated` pass;
     - all existing backend tests still pass, and `dotnet build` has no warnings.
 
-- [ ] T002: Frontend paging helper and work item list API layer
+- [x] T002: Frontend paging helper and work item list API layer
   - Implements: FR-015, AC-017; prepares FR-011 to FR-013 (verified in T003) · Design: §Frontend (paging helpers, API layer), §Decisions (`createPageSchema(defaultSize)`)
   - Depends on: T001
   - Scope:
