@@ -1,9 +1,10 @@
 import { revalidateLogic } from "@tanstack/react-form";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 import { z } from "zod";
 import { workItemApi } from "@/api/work-items/api";
+import { getWorkItemsKey } from "@/api/work-items/queries";
 import { Alert } from "@/components/ui/alert";
 import { NavLink } from "@/components/ui/nav-link";
 import { useAppForm } from "@/hooks/form";
@@ -32,11 +33,17 @@ function RouteComponent() {
   const navigate = Route.useNavigate();
   const { getProjectOptions } = Route.useRouteContext();
   const projectQuery = useQuery(getProjectOptions);
+  const queryClient = useQueryClient();
 
   const createMutation = useMutation({
     mutationKey: ["create-work-item"],
     mutationFn: (request: CreateWorkItemRequest) => workItemApi.create(projectId, request),
     onSuccess: async () => {
+      // Lists are not refetched on mount: refetch every cached page now, so the project page shows the new item.
+      await queryClient.invalidateQueries({
+        queryKey: getWorkItemsKey(projectId),
+        refetchType: "all",
+      });
       await navigate({ to: "/projects/$projectId", params: { projectId } });
     },
   });
