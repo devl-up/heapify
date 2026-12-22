@@ -18,18 +18,41 @@ All feature work follows a home-grown SDD workflow. Don't introduce spec-kit or 
 specs/
   constitution.md
   README.md            # index of features with status; update it at every gate
-  NNN-short-name/      # one folder per feature; NNN = next free 3-digit number
+  <number>-short-name/ # one folder per feature; <number> = its issue/ticket number
     spec.md            # specify + clarify
     design.md          # plan
     task.md            # task
     validation.md      # validate
 ```
 
-The user starts a step with its slash command in `.claude/commands/`: `/sdd-specify <description>`, `/sdd-clarify 001`, `/sdd-plan 001`, `/sdd-task 001`, `/sdd-implement 001 [T003 | T003-T005 | all]`, `/sdd-validate 001`. Each command checks its gate, then follows the matching step below. Naming the step in plain words ("plan 001") means the same thing. If the feature is ambiguous, ask which one. The step definitions below are the single source: when one changes, update its command file too. Every artifact starts with a header: feature name, `Status` (Article 5), created and last-updated dates. Each step ends by summarising what changed and, where a gate applies, asking the user for approval.
+The user starts a step with its slash command in `.claude/commands/`: `/sdd-specify 123 <description>`, `/sdd-clarify 123`, `/sdd-plan 123`, `/sdd-task 123`, `/sdd-implement 123 [T003 | T003-T005 | all]`, `/sdd-validate 123`. Each command enters the feature's worktree, checks its gate, then follows the matching step below. Naming the step in plain words ("plan 123") means the same thing. If the feature is ambiguous, ask which one. The step definitions below are the single source: when one changes, update its command file too. Every artifact starts with a header: feature name, `Status` (Article 5), created and last-updated dates. Each step ends by summarising what changed and, where a gate applies, asking the user for approval.
+
+### Feature numbers
+
+The user passes the issue/ticket number (GitHub, Azure DevOps, …) by hand (Article 3.6). Never look it up in the tracker or pick one yourself. Drop a leading `#` and don't zero-pad. Match numbers exactly: `3` is ticket 3 (`3-…`), `003` is the older spec `003-sign-in`.
+
+### Worktrees
+
+Each feature has one worktree, `.claude/worktrees/<number>-<short-name>`, on branch `feature/<number>-<short-name>` (Article 5.5). Every step starts by getting into it. Run `git worktree list`, then take the first case that applies:
+
+1. **The session is already in the feature's worktree** (its branch is `feature/<number>-…`): continue.
+2. **The feature has a worktree elsewhere**: switch to it with `EnterWorktree` and its `path`.
+3. **The session is in another feature's worktree** (its branch is `feature/<other number>-…`): stop, and ask the user to start this feature in a new session.
+4. **The feature has a branch, local or on origin, but no worktree**: `git worktree add .claude/worktrees/<number>-<short-name> feature/<number>-<short-name>`, copy in the files listed in `.worktreeinclude`, then enter it by `path`.
+5. **The feature has neither** (a new spec, or a merged one being reopened): run `git fetch origin`. If the session is in the main checkout, call `EnterWorktree` with `name: <number>-<short-name>`, which branches from `origin/main`. If it is already in a fresh worktree made by the app, with no work in it, use that one. Either way, rename the branch with `git branch -m feature/<number>-<short-name>`.
+
+If the worktree can't be entered, stop and say so; never fall back to the main checkout. Read and write files only under the worktree from then on. Don't remove a worktree unless the user asks.
+
+Working in parallel:
+
+- **Setup**: a new worktree has no `node_modules`; run `npm ci` in `frontend/` before the first frontend command. `.worktreeinclude` lists the gitignored files that Claude copies into new worktrees (the dev `appsettings`).
+- **Database**: worktrees share the local `heapify` database by default. If the feature adds a migration, first set `Database=heapify_<number>` in the worktree's own `appsettings.Development.json`, then run `dotnet ef database update`. Integration tests are already isolated.
+- **Running the app**: use the `app` launch config (`scripts/dev.mjs`). It starts this checkout's backend and frontend on free ports, wired to each other, so several worktrees can run at once. Check in its logs that `Content root path` is this worktree; if it isn't, run `node scripts/dev.mjs` from the worktree with `PORT` set to a free port. Open it at `http://<number>.localhost:<port>`: browsers share cookies between ports on plain `localhost`, so signing in to one worktree would replace the session of another. The `backend` and `frontend` configs keep the fixed ports and fail if those are taken.
+- **Before validating**: merge `origin/main` into the feature branch. If both sides added a migration, regenerate the feature's on top of main's, provided it hasn't been shared (Article 10.3).
 
 ### 1. specify → `spec.md` (Draft)
 
-Create the feature folder and `spec.md`. Read the related code and existing specs first so the new spec doesn't contradict current behaviour, but write in domain language only (Article 2). Sections:
+Requires a ticket number from the user. Create the feature's worktree, then the feature folder and `spec.md`. Read the related code and existing specs first so the new spec doesn't contradict current behaviour, but write in domain language only (Article 2). Sections:
 
 - **Summary**: the problem, the goal, and who benefits.
 - **Actors and permissions**: for project data, which role (Admin/Member/Viewer) may do each operation (Article 11.3).
@@ -44,7 +67,7 @@ Mark every unknown `[NEEDS CLARIFICATION: …]`; don't guess.
 
 ### 2. clarify → `spec.md` (Clarified → Approved)
 
-Hunt for ambiguity: the markers; missing edge cases (empty input, limits, duplicates, not found, concurrency, permissions); dependencies on other features or existing behaviour; contradictions; ACs that can't be tested. Ask the user with `AskUserQuestion`, at most 4 questions per round, each with a recommended answer. Log every answer as `YYYY-MM-DD: Q → A`, fold it into the FRs and ACs, and remove the marker. Repeat until nothing is open. Set the status to Clarified and ask the user to approve the spec.
+Hunt for ambiguity: the markers; missing edge cases (empty input, limits, duplicates, not found, concurrency, permissions); dependencies on other features (including unmerged ones in other worktrees) or existing behaviour; contradictions; ACs that can't be tested. Ask the user with `AskUserQuestion`, at most 4 questions per round, each with a recommended answer. Log every answer as `YYYY-MM-DD: Q → A`, fold it into the FRs and ACs, and remove the marker. Repeat until nothing is open. Set the status to Clarified and ask the user to approve the spec.
 
 ### 3. plan → `design.md` (Draft → Approved)
 
@@ -80,7 +103,7 @@ Requires an Approved `task.md`. Do the tasks the user asks for (one, a range, or
 
 ### 6. validate → `validation.md` (Pass/Fail)
 
-Requires every task ticked. Run all quality gates for the sides touched. For each AC, record its evidence: the test name and result, or the manual check steps and result (frontend checks use the built-in browser against `npm run dev` with the backend running). Include a traceability table FR → AC → task → evidence, and a verdict. On Pass, set `task.md` to Done. On Fail, list the gaps and route them back (Article 7.3).
+Requires every task ticked and the branch up to date with `origin/main`. Run all quality gates for the sides touched. For each AC, record its evidence: the test name and result, or the manual check steps and result (frontend checks use the built-in browser against the `app` launch config, see "Worktrees"). Include a traceability table FR → AC → task → evidence, and a verdict. On Pass, set `task.md` to Done. On Fail, list the gaps and route them back (Article 7.3).
 
 ## Commands
 
@@ -108,7 +131,8 @@ The dev connection string (`ConnectionStrings:Postgres`) is in `src/Heapify.Pres
 ### Frontend (run from `frontend/`)
 
 ```powershell
-npm run dev        # Vite on :5173, proxies /api -> https://localhost:7156 (start the backend too)
+npm run dev        # Vite on :5173 (or PORT), proxies /api -> https://localhost:7156 (or BACKEND_PORT); start the backend too
+node ../scripts/dev.mjs   # backend and frontend together: frontend on :5173 (or PORT), backend on a free port
 npm run build      # tsc -b && vite build; output goes to ../backend/src/Heapify.Presentation/wwwroot (gitignored)
 npm run lint       # oxlint, type-aware with typeCheck, plus TanStack Query/Router rules
 npm run lint:fix
