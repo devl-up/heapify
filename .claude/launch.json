@@ -2,17 +2,26 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "app",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/dev.mjs"],
+      "port": 5173,
+      "autoPort": true
+    },
+    {
       "name": "backend",
       "runtimeExecutable": "dotnet",
       "runtimeArgs": ["run", "--project", "backend/src/Heapify.Presentation", "--launch-profile", "https"],
       "port": 7156,
+      "autoPort": false,
       "url": "https://localhost:7156"
     },
     {
       "name": "frontend",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--prefix", "frontend"],
-      "port": 5173
+      "port": 5173,
+      "autoPort": false
     }
   ]
 }
