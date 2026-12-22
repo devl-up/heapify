@@ -1,4 +1,5 @@
-﻿using Heapify.Domain.Projects.Entities;
+﻿using Heapify.Application.Projects.Constants;
+using Heapify.Domain.Projects.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -15,7 +16,7 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
 
         builder.Property(p => p.Name)
             .IsRequired()
-            .HasMaxLength(50);
+            .HasMaxLength(ProjectConstants.MaximumNameLength);
 
         builder.Property(p => p.NextNumber)
             .IsRequired()

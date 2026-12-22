@@ -11,7 +11,7 @@ Quality gates (Article 9) apply to every task, for each side it touches:
 
 There is no domain or migration task: the design changes neither the entity nor the schema.
 
-- [ ] T001: Shared project name limit on the backend
+- [x] T001: Shared project name limit on the backend
   - Implements: FR-002 (one definition of the 50-character limit). A refactor with no change in behaviour (Article 1.2); its ACs are verified through the endpoint in T002. · Design: §Application (`ProjectConstants`), §Domain and data (configuration)
   - Depends on: none
   - Scope:

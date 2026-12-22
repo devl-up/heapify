@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Heapify.Application.Common.Data;
 using Heapify.Application.Common.Requests;
+using Heapify.Application.Projects.Constants;
 using Heapify.Application.Users.Services;
 using Heapify.Domain.Projects.Entities;
 using Heapify.Domain.Projects.Enums;
@@ -49,16 +50,14 @@ public static class CreateProject
 
     internal sealed class Validator : AbstractValidator<Request>
     {
-        private const int MaximumNameLength = 50;
-
         public Validator()
         {
             // The name is stored trimmed, so the length limit applies to the trimmed value.
             RuleFor(x => x.Name)
                 .Cascade(CascadeMode.Stop)
                 .NotEmpty()
-                .Must(name => name.Trim().Length <= MaximumNameLength)
-                .WithMessage($"'Name' must be {MaximumNameLength} characters or fewer.");
+                .Must(name => name.Trim().Length <= ProjectConstants.MaximumNameLength)
+                .WithMessage($"'Name' must be {ProjectConstants.MaximumNameLength} characters or fewer.");
         }
     }
 }
