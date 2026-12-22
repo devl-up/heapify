@@ -1,6 +1,6 @@
 # Tasks 11: Edit a project
 
-- **Status:** Approved
+- **Status:** Done
 - **Based on:** design.md (Approved, 2026-12-22)
 - **Created:** 2026-12-22
 - **Last updated:** 2026-12-22
