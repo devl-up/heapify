@@ -25,7 +25,7 @@ specs/
     validation.md      # validate
 ```
 
-The user starts a step with its slash command in `.claude/commands/`: `/sdd-specify 123 <description>`, `/sdd-clarify 123`, `/sdd-plan 123`, `/sdd-task 123`, `/sdd-implement 123 [T003 | T003-T005 | all]`, `/sdd-validate 123`. Each command enters the feature's worktree, checks its gate, then follows the matching step below. Naming the step in plain words ("plan 123") means the same thing. If the feature is ambiguous, ask which one. The step definitions below are the single source: when one changes, update its command file too. Every artifact starts with a header: feature name, `Status` (Article 5), created and last-updated dates. Each step ends by summarising what changed and, where a gate applies, asking the user for approval.
+The user starts a step with its slash command in `.claude/commands/`: `/sdd-specify 123 <description>`, `/sdd-clarify 123`, `/sdd-plan 123`, `/sdd-task 123`, `/sdd-implement 123 [T003 | T003-T005 | all]`, `/sdd-validate 123`. Each command enters the feature's worktree, checks its gate, then follows the matching step below. Naming the step in plain words ("plan 123") means the same thing. `/sdd 123 [description]` (`.claude/skills/sdd/`) chains all six: it resumes at the first unfinished step, runs each one by following its command file, and moves on only when the next step's gate is met; approvals are unchanged. If the feature is ambiguous, ask which one. The step definitions below are the single source: when one changes, update its command file too. Every artifact starts with a header: feature name, `Status` (Article 5), created and last-updated dates. Each step ends by summarising what changed and, where a gate applies, asking the user for approval.
 
 ### Feature numbers
 
