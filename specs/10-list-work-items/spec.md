@@ -1,6 +1,6 @@
 # Spec 10: List a project's work items
 
-- **Status:** Clarified
+- **Status:** Approved
 - **Created:** 2026-12-22
 - **Last updated:** 2026-12-22
 
