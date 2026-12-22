@@ -1,6 +1,6 @@
 # Design 11: Edit a project
 
-- **Status:** Draft
+- **Status:** Approved
 - **Based on:** spec.md (Approved, 2026-12-22)
 - **Created:** 2026-12-22
 - **Last updated:** 2026-12-22
