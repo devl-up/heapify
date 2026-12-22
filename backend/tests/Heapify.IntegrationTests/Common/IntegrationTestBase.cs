@@ -1,6 +1,7 @@
 ﻿using Heapify.Domain.Projects.Entities;
 using Heapify.Domain.Projects.Enums;
 using Heapify.Domain.Users.Entities;
+using Heapify.Domain.WorkItems.Entities;
 using Heapify.IntegrationTests.Common.Collections;
 using Heapify.IntegrationTests.Common.DTO;
 using Heapify.IntegrationTests.Common.Extensions;
@@ -91,5 +92,29 @@ public abstract class IntegrationTestBase(IntegrationTestFixture fixture) : IAsy
 
         await dbContext.SaveChangesAsync();
         return project;
+    }
+
+    /// <summary>
+    /// Adds a work item directly to the database, with the given number. The project's numbering is left unchanged.
+    /// </summary>
+    protected async Task<WorkItem> SeedWorkItemAsync(
+        Guid projectId,
+        long number,
+        string title,
+        string? description = null)
+    {
+        var workItem = new WorkItem
+        {
+            Id = Guid.CreateVersion7(),
+            ProjectId = projectId,
+            Number = number,
+            Title = title,
+            Description = description
+        };
+
+        await using var dbContext = Database.CreateContext();
+        await dbContext.Set<WorkItem>().AddAsync(workItem);
+        await dbContext.SaveChangesAsync();
+        return workItem;
     }
 }
