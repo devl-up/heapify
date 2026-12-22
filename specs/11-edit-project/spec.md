@@ -1,6 +1,6 @@
 # Spec 11: Edit a project
 
-- **Status:** Clarified
+- **Status:** Approved
 - **Created:** 2026-12-22
 - **Last updated:** 2026-12-22
 
