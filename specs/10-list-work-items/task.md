@@ -11,7 +11,7 @@ Quality gates (Article 9) apply to every task, for each side it touches:
 
 No domain, EF or migration task: the design changes no entity or schema (§Domain and data).
 
-- [ ] T001: `GetWorkItems` query and endpoint, with integration tests
+- [x] T001: `GetWorkItems` query and endpoint, with integration tests
   - Implements: FR-001 to FR-010, AC-001 to AC-012 · Design: §Application, §API, §Decisions (Read permission, nested route, no migration), §Test strategy
   - Depends on: none
   - Scope:
