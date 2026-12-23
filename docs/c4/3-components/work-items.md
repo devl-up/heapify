@@ -75,7 +75,7 @@ flowchart TB
 
 | Component | Responsibility | Code | Specs |
 | --- | --- | --- | --- |
-| Project page | Hides "Edit project" and "Add work item" from Viewers | [$projectId/index.tsx](../../../frontend/src/routes/_authenticated/projects/$projectId/index.tsx) | [008](../../../specs/008-view-project/spec.md), [009](../../../specs/009-create-work-item/spec.md), [10](../../../specs/10-list-work-items/spec.md), [11](../../../specs/11-edit-project/spec.md) |
+| Project page | Hides "Edit project" and "Add work item" from Viewers, and "Delete project" from everyone but Admins | [$projectId/index.tsx](../../../frontend/src/routes/_authenticated/projects/$projectId/index.tsx) | [008](../../../specs/008-view-project/spec.md), [009](../../../specs/009-create-work-item/spec.md), [10](../../../specs/10-list-work-items/spec.md), [11](../../../specs/11-edit-project/spec.md), [12](../../../specs/12-delete-project/spec.md) |
 | Create work item page | Viewers see a message instead of the form | [work-items/create/index.tsx](../../../frontend/src/routes/_authenticated/projects/$projectId/work-items/create/index.tsx) | [009](../../../specs/009-create-work-item/spec.md), [10](../../../specs/10-list-work-items/spec.md) |
 | Work item queries | Refetched only when invalidated | [queries.ts](../../../frontend/src/api/work-items/queries.ts) | [10](../../../specs/10-list-work-items/spec.md) |
 | Work item API module | One function per work item endpoint | [api.ts](../../../frontend/src/api/work-items/api.ts) | [009](../../../specs/009-create-work-item/spec.md), [10](../../../specs/10-list-work-items/spec.md) |

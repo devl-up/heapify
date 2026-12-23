@@ -6,6 +6,7 @@ const buttonVariants = cva(
     variants: {
       intent: {
         primary: "border border-primary bg-primary text-primary-foreground hover:bg-primary/80",
+        danger: "border border-red-500 bg-red-500 text-white hover:bg-red-500/80",
         ghost: "text-primary hover:bg-primary/5",
         icon: "rounded-full p-0! hover:bg-primary/10",
       },

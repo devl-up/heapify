@@ -79,6 +79,25 @@ public sealed class AntiforgeryProtectionTests(IntegrationTestFixture fixture) :
     }
 
     [Fact]
+    public async Task Delete_DeleteProject_ReturnsBadRequest_WhenAntiforgeryTokenMissing()
+    {
+        // Arrange
+        using var client = await CreateClient().AuthenticateAsync();
+        client.DefaultRequestHeaders.Remove(HeaderName);
+
+        var project = await SeedProjectAsync("Project 1", MemberRole.Admin);
+
+        // Act
+        var response = await client.DeleteAsync($"/api/v1/projects/{project.Id}");
+
+        // Assert
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+        await using var context = Database.CreateContext();
+        Assert.True(await context.Set<Project>().AnyAsync(p => p.Id == project.Id));
+    }
+
+    [Fact]
     public async Task Post_Register_ReturnsBadRequest_WhenAntiforgeryTokenAltered()
     {
         // Arrange

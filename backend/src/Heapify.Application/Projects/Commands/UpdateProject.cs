@@ -26,8 +26,9 @@ public static class UpdateProject
             var name = request.Name.Trim();
 
             // One UPDATE without a version check: concurrent saves overwrite each other, so the last one wins.
-            // The affected rows aren't checked: the Write authorization has just confirmed the project exists,
-            // and projects can't be deleted.
+            // The affected rows aren't checked: the Write authorization has just confirmed the project exists.
+            // If it is deleted in between, there is nothing left to update, so the save does nothing and the
+            // project page then shows that the project can't be found.
             await dbContext.Set<Project>()
                 .Where(p => p.Id == request.Id)
                 .ExecuteUpdateAsync(s => s.SetProperty(p => p.Name, name), cancellationToken);
