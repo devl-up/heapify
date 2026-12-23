@@ -19,3 +19,4 @@ Features 001–009 were numbered in sequence, before ticket numbers were used. F
 | 009 | [Create a work item](009-create-work-item/spec.md) | Approved | Approved | Done | Pass | `POST /api/v1/projects/{projectId}/work-items` |
 | 10 | [List a project's work items](10-list-work-items/spec.md) | Approved | Approved | Done | Pass | `GET /api/v1/projects/{projectId}/work-items` |
 | 11 | [Edit a project](11-edit-project/spec.md) | Approved | Approved | Done | Pass | `PUT /api/v1/projects/{id}` |
+| 12 | [Delete a project](12-delete-project/spec.md) | Approved | Approved | Approved | — | — |
