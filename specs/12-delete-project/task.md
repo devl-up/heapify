@@ -1,6 +1,6 @@
 # Tasks 12: Delete a project
 
-- **Status:** Approved
+- **Status:** Done
 - **Based on:** design.md (Approved, 2026-12-23)
 - **Created:** 2026-12-23
 - **Last updated:** 2026-12-23
