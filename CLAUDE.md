@@ -105,6 +105,10 @@ Requires an Approved `task.md`. Do the tasks the user asks for (one, a range, or
 
 Requires every task ticked and the branch up to date with `origin/main`. Run all quality gates for the sides touched. For each AC, record its evidence: the test name and result, or the manual check steps and result (frontend checks use the built-in browser against the `app` launch config, see "Worktrees"). Include a traceability table FR → AC → task → evidence, and a verdict. On Pass, set `task.md` to Done. On Fail, list the gaps and route them back (Article 7.3).
 
+## Architecture diagrams
+
+`docs/c4/` holds the C4 model of the current system (context, containers, components) as Mermaid diagrams. The `c4-modeler` agent maintains it. A `Stop` hook in `.claude/settings.json` asks for that agent when a feature branch has a newly passed validation; it is not part of the SDD workflow. Don't update the model by hand during a feature.
+
 ## Commands
 
 ### Backend (run from `backend/`)
