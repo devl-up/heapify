@@ -23,7 +23,7 @@ There is no domain or migration task: the design changes neither the entities no
     - every `DeleteProjectTests` test listed in the design's test strategy: AC-001 to AC-011;
     - `AntiforgeryProtectionTests.Delete_DeleteProject_ReturnsBadRequest_WhenAntiforgeryTokenMissing` (AC-012);
     - the rest of the backend suite.
-- [ ] T002: Frontend delete API call and dialog primitives
+- [x] T002: Frontend delete API call and dialog primitives
   - Implements: groundwork for FR-010 and FR-011; their ACs are verified in T003 · Design: §Frontend (api, `alert-dialog` UI component, `danger` button intent)
   - Depends on: T001
   - Scope:

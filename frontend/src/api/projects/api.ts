@@ -30,9 +30,14 @@ const update = async (projectId: string, request: UpdateProjectRequest, signal?:
   return await apiClient.put<void>(`${url}/${projectId}`, request, { signal });
 };
 
+const remove = async (projectId: string, signal?: AbortSignal) => {
+  return await apiClient.delete<void>(`${url}/${projectId}`, { signal });
+};
+
 export const projectApi = {
   create,
   getAll,
   get,
+  remove,
   update,
 };
