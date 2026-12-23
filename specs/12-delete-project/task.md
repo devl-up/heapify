@@ -31,7 +31,7 @@ There is no domain or migration task: the design changes neither the entities no
     - add `src/components/ui/alert-dialog.tsx` and `alert-dialog.styles.ts` wrapping `@base-ui/react/alert-dialog`;
     - add the `danger` intent to `button.styles.ts`.
   - Done when: the frontend quality gates pass (the additions are not yet used by any page, so behaviour is unchanged).
-- [ ] T003: Delete project dialog on the project page
+- [x] T003: Delete project dialog on the project page
   - Implements: FR-009, FR-010, FR-011, AC-013 to AC-016 · Design: §Frontend (`DeleteProjectDialog`, route), §Flows
   - Depends on: T002
   - Scope:

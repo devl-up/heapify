@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Pencil, Plus } from "lucide-react";
 import { useMemo } from "react";
 import { z } from "zod";
+import { DeleteProjectDialog } from "./-components/delete-project-dialog";
 import { getWorkItemsOptions } from "@/api/work-items/queries";
 import { ButtonLink } from "@/components/ui/button-link";
 import { createAppColumnHelper, useAppTable } from "@/hooks/table";
@@ -81,6 +82,10 @@ function RouteComponent() {
             <Plus />
             Add work item
           </ButtonLink>
+          {/* Deleting removes the project for everyone, so only Admins are offered it. */}
+          {projectQuery.data.role === "Admin" && (
+            <DeleteProjectDialog projectId={projectId} projectName={projectQuery.data.name} />
+          )}
         </div>
       )}
       {workItemsQuery.data.totalCount === 0 ? (
